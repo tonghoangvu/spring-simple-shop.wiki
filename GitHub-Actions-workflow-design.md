@@ -29,8 +29,13 @@ Considerations for Build Once Deploy Anywhere:
 - JAR file: contains project version in `pom.xml`, `pom.properties`, and `MANIFEST.MF`
 - Docker image: built from extracted JAR file, likely to contains project version as well
 
-So when building the JAR file, the project version should be stable (e.g. 1.0.2), which means we do not include `-SNAPSHOT` or commit SHA suffixes in the version. Because of Build Once Deploy Anywhere, the JAR file is built just one time.
+So when building the JAR file, we can keep a signal that indicates the artifact is temporary. For Maven, it's the `-SNAPSHOT` suffix. But from which commit artifact is undetermined:
 
-- JAR: 1.0.2
+- backoffice-service-1.0.2-SNAPSHOT.jar (snapshot)
+- backoffice-service:1.0.2-SNAPSHOT (snapshot)
+- backoffice-service-1.0.2.jar (release)
+- backoffice-service:1.0.2 (release)
 
 Then that JAR file is used to build a Docker image.
+
+
