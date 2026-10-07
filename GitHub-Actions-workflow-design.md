@@ -38,8 +38,10 @@ So when building the JAR file, we can keep a signal that indicates the artifact 
 
 However, having a short commit SHA for builds is useful. But we only append the commit SHA to the artifacts AFTER it's built. Timestamp is sometimes useful too. This can be done by create another tag for the base image (Docker) or rename before pushed to artifactory (JFrog):
 
-- backoffice-service-1.0.2-SNAPSHOT-1234abc (snapshot)
-- backoffice-service:1.0.2-SNAPSHOT-1234abc (snapshot)
+- backoffice-service-1.0.2-SNAPSHOT (snapshot, available in CI workflow)
+- backoffice-service:1.0.2-SNAPSHOT (snapshot, available in CI workflow)
+- backoffice-service-1.0.2-SNAPSHOT-1234abc (snapshot, published in artifactory)
+- backoffice-service:1.0.2-SNAPSHOT-1234abc (snapshot, published in container registry)
 
 > We can leverage the option `finalName` in `pom.xml` to append the commit SHA suffix. This option defaults to `${artifactId}-${version}`, so we would like to change it to `${artifactId}-${version}${suffix}` (suffix can be either env var or a property).
 
