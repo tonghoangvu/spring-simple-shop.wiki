@@ -22,3 +22,9 @@ At this stage, we take the source code and build it into artifacts (JAR files, c
 
 # Development Scenarios
 
+---
+
+Considerations for Build Once, Deploy Anywhere:
+
+- JAR file: contains project version in `pom.xml`, `pom.properties`, and `MANIFEST.MF`
+- Docker image: built from extracted JAR file, likely to contains project version as well
