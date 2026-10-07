@@ -46,3 +46,8 @@ However, having a short commit SHA for builds is useful. But we only append the 
 > We can leverage the option `finalName` in `pom.xml` to append the commit SHA suffix. This option defaults to `${artifactId}-${version}`, so we would like to change it to `${artifactId}-${version}${suffix}` (suffix can be either env var or a property).
 
 https://12factor.net/build-release-run
+
+Deployment should happen for tag pushes against an environment (dev, nonprod, prod) or automatically triggered by deploy branch:
+
+- Input: environment, artifacts in artifactory/registry
+- Do not take deploy for CI internal artifacts (unpublished without commit SHA)
