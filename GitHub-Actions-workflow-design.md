@@ -51,3 +51,6 @@ Deployment should happen for tag pushes against an environment (dev, nonprod, pr
 
 - Input: environment, artifacts in artifactory/registry
 - Do not take deploy for CI internal artifacts (unpublished without commit SHA)
+- Flow tag pushes: get tag name -> version -> deploy to all envs (default, sequentially or in parallel)
+- Flow tag redeploy: inputs (select 1 tag, 1 environment) -> get tag name -> version -> deploy to that single environment
+- Flow trigger: inputs (1 version string, 1 environment) -> that version -> deploy to that single environment
