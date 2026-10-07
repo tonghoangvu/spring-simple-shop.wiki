@@ -41,4 +41,6 @@ However, having a short commit SHA for builds is useful. But we only append the 
 - backoffice-service-1.0.2-SNAPSHOT-1234abc (snapshot)
 - backoffice-service:1.0.2-SNAPSHOT-1234abc (snapshot)
 
+> We can leverage the option `finalName` in `pom.xml` to append the commit SHA suffix. This option defaults to `${artifactId}-${version}`, so we would like to change it to `${artifactId}-${version}${suffix}` (suffix can be either env var or a property).
+
 https://12factor.net/build-release-run
