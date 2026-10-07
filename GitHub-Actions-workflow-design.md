@@ -36,6 +36,9 @@ So when building the JAR file, we can keep a signal that indicates the artifact 
 - backoffice-service-1.0.2.jar (release)
 - backoffice-service:1.0.2 (release)
 
-Then that JAR file is used to build a Docker image.
+However, having a short commit SHA for builds is useful. But we only append the commit SHA to the artifacts AFTER it's built. Timestamp is sometimes useful too. This can be done by create another tag for the base image (Docker) or rename before pushed to artifactory (JFrog):
 
+- backoffice-service-1.0.2-SNAPSHOT-1234abc (snapshot)
+- backoffice-service:1.0.2-SNAPSHOT-1234abc (snapshot)
 
+https://12factor.net/build-release-run
