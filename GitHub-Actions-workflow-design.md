@@ -12,7 +12,9 @@ At this stage, we take the source code and build it into artifacts (JAR files, c
 
 ## Docker Build Push
 
-- Input: source code, build artifacts (build images from JAR files, from workflow or artifactory?)
+- Input: source code, build artifacts (build images from JAR files)
+
+**Note:** build artifacts from workflow are supposed to be used, not the ones pulled from artifactories. This is because there is an edge case that we need to verify if Docker build is successful or not, but do not push any artifacts or Docker images.
 
 ## Versioning
 
