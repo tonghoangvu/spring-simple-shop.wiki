@@ -47,10 +47,8 @@ However, having a short commit SHA for builds is useful. But we only append the 
 
 https://12factor.net/build-release-run
 
-Deployment should happen for tag pushes against an environment (dev, nonprod, prod) or automatically triggered by deploy branch:
+Deployment should happen for tag pushes against an environment (dev, nonprod, prod) or automatically triggered by deploy branch. Do not take deploy for CI internal artifacts (unpublished without commit SHA):
 
-- Input: environment, artifacts in artifactory/registry
-- Do not take deploy for CI internal artifacts (unpublished without commit SHA)
 - Flow tag pushes: get tag name -> version -> deploy to all envs (default, sequentially or in parallel)
 - Flow tag redeploy: inputs (select 1 tag, 1 environment) -> get tag name -> version -> deploy to that single environment
 - Flow trigger: inputs (1 version string, 1 environment) -> that version -> deploy to that single environment
