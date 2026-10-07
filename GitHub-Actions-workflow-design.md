@@ -19,7 +19,11 @@ At this stage, we take the source code and build it into artifacts (JAR files, c
 ## Versioning
 
 The current version you see (in main branch or any branch) is always SNAPSHOT and NOT-RELEASED. It's the next MINOR/PATCH version compared to the last released version.
+
 Any PR can either keep the version unchanged (so it will use automatic versioning, next release is minor/patch bump), or override the version (manually control the version, with SNAPSHOT or NOT is both okay, so that custom version will be used to release if the PR is merged).
+
+> Why default bumping is minor version? That's because we want to leave space for hotfixes targeting to that specific version in the future. So in that case, we will bump to the next patch version. So consumer can stick to the format x.y.* version to keep them updated with latest fixes without any new  changes introduced.
+> Also, I've seen many projects just bump their project patch for PR merges, and most of them will never hit 1.0.0 :)
 
 ## Trigger Release
 
