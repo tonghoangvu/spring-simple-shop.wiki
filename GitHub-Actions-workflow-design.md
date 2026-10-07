@@ -18,6 +18,9 @@ At this stage, we take the source code and build it into artifacts (JAR files, c
 
 ## Versioning
 
+The current version you see (in main branch or any branch) is always SNAPSHOT and NOT-RELEASED. It's the next MINOR/PATCH version compared to the last released version.
+Any PR can either keep the version unchanged (so it will use automatic versioning, next release is minor/patch bump), or override the version (manually control the version, with SNAPSHOT or NOT is both okay, so that custom version will be used to release if the PR is merged).
+
 ## Trigger Release
 
 # Development Scenarios
