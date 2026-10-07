@@ -29,6 +29,14 @@ Any PR can either keep the version unchanged (so it will use automatic versionin
 
 # Development Scenarios
 
+## Quality check for commits pushed
+
+## Deploy a feature branch
+
+## Release a new version
+
+## Deploy hotfixes
+
 ---
 
 Considerations for Build Once Deploy Anywhere:
