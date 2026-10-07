@@ -43,6 +43,8 @@ However, having a short commit SHA for builds is useful. But we only append the 
 - backoffice-service-1.0.2-SNAPSHOT-1234abc (snapshot, published in artifactory)
 - backoffice-service:1.0.2-SNAPSHOT-1234abc (snapshot, published in container registry)
 
+> Snapshot artifacts without commit SHA should only be used for workflow internal tasks, such as use that JAR for Docker image building, or running local security scan on the built image.
+
 > We can leverage the option `finalName` in `pom.xml` to append the commit SHA suffix. This option defaults to `${artifactId}-${version}`, so we would like to change it to `${artifactId}-${version}${suffix}` (suffix can be either env var or a property).
 
 https://12factor.net/build-release-run
